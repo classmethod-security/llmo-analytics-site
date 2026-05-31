@@ -629,86 +629,50 @@ function Workflow() {
 // ===== Pricing ================================================================
 
 function Pricing() {
+  const features = [
+    "クライアント 無制限",
+    "ハルシネーション計測 無制限",
+    "シェア・オブ・ボイス 無制限",
+    "外部参照クロール 無制限",
+    "AI 改善提案",
+    "Slack / Email アラート",
+    "マルチテナント / SSO",
+    "代理店アカウント対応",
+    "優先サポート",
+  ];
   return (
     <section id="pricing" className="py-20 bg-white">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           eyebrow="Pricing"
-          title="まずはスモールスタートで"
-          sub="本リリース前のクローズドベータ期間中は、法人向けに無料で導入支援を行っています。"
+          title="法人プランで導入"
+          sub="現在クローズドベータ運用中。利用規模・対象クライアント数に合わせた個別プランをご提案します。"
         />
-        <div className="mt-12 grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-          <PricingCard
-            name="Starter"
-            price="¥0"
-            note="クローズドベータ期間中"
-            features={[
-              "クライアント 1 社",
-              "ハルシネーション計測 / 月 100 回",
-              "シェア・オブ・ボイス / 月 10 回",
-              "外部参照クロール / 月 4 回",
-              "オントロジー無制限",
-              "JSON-LD 出力",
-              "Email サポート",
-            ]}
-            cta="無料で試す"
-            ctaHref="#contact"
-          />
-          <PricingCard
-            highlight
-            name="Business"
-            price="お問い合わせ"
-            note="シート単価 + 計測従量"
-            features={[
-              "クライアント 無制限",
-              "ハルシネーション計測 無制限",
-              "シェア・オブ・ボイス 無制限",
-              "外部参照クロール 無制限",
-              "AI 改善提案",
-              "Slack / Email アラート",
-              "マルチテナント / SSO",
-              "代理店アカウント対応",
-              "優先サポート",
-            ]}
-            cta="法人プラン相談"
-            ctaHref="#contact"
-          />
+        <div className="mt-12 max-w-md mx-auto">
+          <div className="rounded-2xl p-8 bg-slate-900 text-white shadow-2xl">
+            <div className="text-sm font-semibold text-indigo-200">Business</div>
+            <div className="mt-2">
+              <span className="text-3xl font-extrabold">お問い合わせ</span>
+            </div>
+            <ul className="mt-6 space-y-2.5 text-sm">
+              {features.map(f => (
+                <li key={f} className="flex gap-2">
+                  <span className="text-indigo-300">✓</span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="#contact"
+              className="mt-8 block text-center px-4 py-3 rounded-md text-sm font-semibold bg-white text-slate-900 hover:bg-slate-100 transition">
+              法人プラン相談
+            </a>
+          </div>
         </div>
         <p className="mt-8 text-center text-[12px] text-slate-500">
           * 計測 1 回あたりの LLM API 利用料 (OpenAI / Claude 等) はお客様契約のキーから直接消費されます。
         </p>
       </div>
     </section>
-  );
-}
-
-function PricingCard({ name, price, note, features, cta, ctaHref, highlight }: {
-  name: string; price: string; note: string; features: string[]; cta: string; ctaHref: string; highlight?: boolean;
-}) {
-  return (
-    <div className={highlight
-      ? "rounded-2xl p-8 bg-slate-900 text-white shadow-2xl scale-[1.02]"
-      : "rounded-2xl p-8 bg-white border border-slate-200"}>
-      <div className={`text-sm font-semibold ${highlight ? "text-indigo-200" : "text-slate-500"}`}>{name}</div>
-      <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-3xl font-extrabold">{price}</span>
-        <span className={`text-xs ${highlight ? "text-indigo-200/80" : "text-slate-500"}`}>{note}</span>
-      </div>
-      <ul className="mt-6 space-y-2.5 text-sm">
-        {features.map(f => (
-          <li key={f} className="flex gap-2">
-            <span className={highlight ? "text-indigo-300" : "text-indigo-600"}>✓</span>
-            <span>{f}</span>
-          </li>
-        ))}
-      </ul>
-      <a href={ctaHref}
-        className={`mt-8 block text-center px-4 py-3 rounded-md text-sm font-semibold transition ${
-          highlight ? "bg-white text-slate-900 hover:bg-slate-100" : "bg-slate-900 text-white hover:bg-slate-800"
-        }`}>
-        {cta}
-      </a>
-    </div>
   );
 }
 
