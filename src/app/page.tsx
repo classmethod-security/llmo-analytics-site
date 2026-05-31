@@ -81,13 +81,16 @@ function Hero() {
             </span>
           </div>
           <h1 className="mt-5 text-[34px] md:text-[44px] font-extrabold tracking-tight text-slate-900 leading-[1.2]">
-            ChatGPT は、あなたの会社を
+            生成 AI は、あなたの会社を
             <br className="hidden md:block" />
             <span className="text-indigo-600">正しく</span>
             知っていますか？
           </h1>
-          <p className="mt-6 text-[15px] md:text-base text-slate-600 leading-[1.85]">
-            LLMO Analytics は、生成 AI が自社をどう認識しているかを<strong className="text-slate-900">数値で計測</strong>し、
+          <p className="mt-5 text-[12.5px] text-slate-500">
+            ChatGPT · Claude · Gemini · Perplexity に対応
+          </p>
+          <p className="mt-5 text-[15px] md:text-base text-slate-600 leading-[1.85]">
+            LLMO Analytics は、主要な生成 AI が自社をどう認識しているかを<strong className="text-slate-900">数値で計測</strong>し、
             誤認を<strong className="text-slate-900">構造化データで改善</strong>するためのプラットフォームです。
             ハルシネーション率、シェア・オブ・ボイス、外部権威性スコアを 1 つのダッシュボードで追跡。
           </p>
@@ -147,17 +150,18 @@ function HeroDashboardMock() {
             </div>
             <div className="mt-2 bg-white rounded-lg border border-slate-200">
               <div className="px-3 py-1.5 border-b border-slate-100 text-[10px] font-semibold text-slate-700">
-                最近の計測 (gpt-4o-mini)
+                最近の計測
               </div>
               <div className="divide-y divide-slate-100">
                 {[
-                  ["この会社のサービスは？", 81, "08/12"],
-                  ["主力プロダクトを教えて", 76, "08/10"],
-                  ["競合との違いは？", 70, "08/08"],
-                ].map(([q, s, d]) => (
+                  ["この会社のサービスは？", "ChatGPT", 81, "08/12"],
+                  ["主力プロダクトを教えて", "Claude",  76, "08/10"],
+                  ["競合との違いは？",       "Gemini",  70, "08/08"],
+                ].map(([q, p, s, d]) => (
                   <div key={d as string} className="px-3 py-1.5 flex items-center justify-between text-[10px]">
                     <span className="text-slate-700 truncate pr-2">{q}</span>
                     <span className="flex items-center gap-2 shrink-0 tabular-nums">
+                      <span className="text-[9px] text-slate-500 font-medium px-1.5 py-0.5 bg-slate-100 rounded">{p}</span>
                       <span className="font-semibold text-emerald-700">{s}</span>
                       <span className="text-slate-400">{d}</span>
                     </span>
@@ -407,7 +411,7 @@ function ScoreScreenMock() {
         <div className="mt-3 bg-white rounded-lg border border-slate-200 p-3">
           <div className="text-[10px] font-semibold text-slate-700 mb-2">プロバイダー別スコア</div>
           <div className="space-y-1.5">
-            {[["openai", 81], ["claude", 76], ["gemini", 72]].map(([p, s]) => (
+            {[["ChatGPT", 81], ["Claude", 76], ["Gemini", 72], ["Perplexity", 68]].map(([p, s]) => (
               <div key={p as string} className="flex items-center gap-2 text-[10px]">
                 <span className="w-14 text-slate-600">{p}</span>
                 <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
@@ -425,9 +429,9 @@ function ScoreScreenMock() {
           </div>
           <div className="divide-y divide-slate-100">
             {[
-              ["この会社のサービスは？", "openai", 81, "成功"],
-              ["主力プロダクトを教えて", "claude", 76, "成功"],
-              ["競合との違いは？", "gemini", 70, "成功"],
+              ["この会社のサービスは？", "ChatGPT", 81, "成功"],
+              ["主力プロダクトを教えて", "Claude", 76, "成功"],
+              ["競合との違いは？", "Gemini", 70, "成功"],
             ].map(([q, p, s, st], i) => (
               <div key={i} className="px-3 py-1.5 flex justify-between text-[10px]">
                 <span className="text-slate-700 truncate pr-2">{q}</span>
@@ -451,7 +455,7 @@ function SovScreenMock() {
       <PortalSidebar active="シェア・オブ・ボイス" />
       <div className="flex-1 p-4 bg-slate-50">
         <div className="text-[15px] font-bold text-slate-900">シェア・オブ・ボイス</div>
-        <div className="mt-1 text-[10px] text-slate-500">「サイバーセキュリティで強い会社は？」 / 8 回試行 / openai</div>
+        <div className="mt-1 text-[10px] text-slate-500">「サイバーセキュリティで強い会社は？」 / 8 回試行 / 全プロバイダー集計</div>
         <div className="mt-3 bg-white rounded-lg border border-slate-200 p-3">
           <div className="flex gap-4 items-center">
             <svg viewBox="0 0 120 120" className="w-28 h-28 shrink-0">
