@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const SITE_URL = "https://llmo.yotsuyanagi.net";
-const TITLE = "LLMO Analytics — AI に正しく認識される、AI ブランドガバナンス";
+const TITLE = "LLMO Analytics by ハビタス — AI ブランドガバナンスの一体サービス";
 const DESCRIPTION =
-  "ChatGPT・Claude・Gemini など生成 AI が自社をどう認識しているかを計測し、誤認を改善するためのプラットフォーム。ハルシネーション計測、シェア・オブ・ボイス、外部権威性、改善提案、JSON-LD 出力まで一気通貫。";
+  "有限会社ハビタスが提供する、AI 時代の情報ガバナンス支援。ChatGPT・Claude・Gemini などの生成 AI が自社をどう認識しているかを計測・改善する LLMO Analytics ツールと、6 ヶ月の伴走コンサルティングを一体で提供。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,19 +14,21 @@ export const metadata: Metadata = {
   keywords: [
     "LLMO",
     "生成AI",
+    "ハビタス",
     "ブランドガバナンス",
     "ハルシネーション",
     "シェア・オブ・ボイス",
     "JSON-LD",
     "schema.org",
     "B2B SaaS",
+    "コンサルティング",
   ],
-  authors: [{ name: "LLMO Analytics" }],
+  authors: [{ name: "有限会社ハビタス" }],
   openGraph: {
     type: "website",
     locale: "ja_JP",
     url: SITE_URL,
-    siteName: "LLMO Analytics",
+    siteName: "LLMO Analytics by ハビタス",
     title: TITLE,
     description: DESCRIPTION,
   },
