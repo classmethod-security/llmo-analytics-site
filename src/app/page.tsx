@@ -1,4 +1,9 @@
 import Link from "next/link";
+import {
+  LayoutDashboard, BarChart3, PieChart, Globe, FileText,
+  BookOpen, Lightbulb, Code2, Bell, Users, Settings as SettingsIcon,
+  ChevronRight,
+} from "lucide-react";
 
 const PORTAL_URL = process.env.NEXT_PUBLIC_PORTAL_URL ?? "https://portal.llmo.yotsuyanagi.net";
 
@@ -115,7 +120,7 @@ function HeroDashboardMock() {
       <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-indigo-100/40 via-transparent to-emerald-100/40 blur-2xl -z-10" />
       <BrowserFrame host="portal.llmo.yotsuyanagi.net">
         <div className="flex bg-white text-xs">
-          <PortalSidebar active="ハルシネーション" />
+          <PortalSidebar active="ハルシネーションスコア" />
           <div className="flex-1 p-4 bg-slate-50">
             <div className="text-[11px] text-slate-500">クライアント: クラスメソッドセキュリティ株式会社</div>
             <div className="text-[15px] font-bold text-slate-900 mt-0.5">ハルシネーションスコア</div>
@@ -318,34 +323,68 @@ function ShowcaseRow({ title, sub, reverse, children }: { title: string; sub: st
   );
 }
 
+// Mirrors src/components/layout/app-sidebar.tsx in the portal app —
+// section groupings, step badges, status dot, and the same Lucide icons.
+const SIDEBAR_SECTIONS = [
+  { title: "監視", items: [
+    { key: "ダッシュボード",       icon: LayoutDashboard },
+    { key: "ハルシネーションスコア", icon: BarChart3, step: 1, done: true },
+    { key: "シェア・オブ・ボイス",   icon: PieChart, step: 2, done: false },
+    { key: "外部参照",             icon: Globe, step: 3, done: false },
+    { key: "AIレポート",           icon: FileText },
+  ] },
+  { title: "改善", items: [
+    { key: "オントロジー", icon: BookOpen, step: 1, done: true },
+    { key: "改善提案",     icon: Lightbulb, step: 2, done: false },
+    { key: "JSON-LD生成",  icon: Code2, step: 3, done: true },
+  ] },
+  { title: "運用", items: [
+    { key: "アラート",   icon: Bell, step: 1, done: false },
+    { key: "クライアント", icon: Users },
+    { key: "設定",       icon: SettingsIcon, done: true },
+  ] },
+] as const;
+
 function PortalSidebar({ active }: { active: string }) {
-  const items = [
-    { label: "ダッシュボード", icon: "📊" },
-    { label: "ハルシネーション", icon: "🎯" },
-    { label: "シェア・オブ・ボイス", icon: "📊" },
-    { label: "外部参照", icon: "🌐" },
-    { label: "AIレポート", icon: "📄" },
-    { label: "オントロジー", icon: "📖" },
-    { label: "改善提案", icon: "💡" },
-    { label: "JSON-LD生成", icon: "⚡" },
-    { label: "アラート", icon: "🔔" },
-    { label: "クライアント", icon: "🏢" },
-    { label: "設定", icon: "⚙️" },
-  ];
   return (
-    <aside className="w-36 bg-white border-r border-slate-200 px-2 py-3 hidden sm:block shrink-0">
-      <div className="px-1.5 pb-2 border-b border-slate-100 flex items-center gap-1.5">
-        <LogoMark size={16} />
-        <div className="text-[9px] font-bold text-slate-700 leading-none">LLMO<br /><span className="text-slate-400 font-normal">Analytics</span></div>
+    <aside className="w-[140px] bg-white border-r border-slate-200 px-2 py-2.5 hidden sm:block shrink-0">
+      <div className="px-2 pb-2 border-b border-slate-100 flex items-center gap-1.5">
+        <LogoMark size={18} />
+        <div>
+          <div className="text-[10px] font-bold text-slate-800 leading-none">LLMO Analytics</div>
+          <div className="text-[8px] text-slate-400 mt-0.5">AIブランドガバナンス</div>
+        </div>
       </div>
-      <nav className="mt-2 space-y-0.5">
-        {items.map(it => (
-          <div key={it.label}
-            className={`flex items-center gap-1.5 px-2 py-1 rounded text-[9.5px] truncate ${
-              active === it.label ? "bg-indigo-50 text-indigo-700 font-semibold" : "text-slate-700"
-            }`}>
-            <span>{it.icon}</span>
-            {it.label}
+      <nav className="mt-2">
+        {SIDEBAR_SECTIONS.map((section, sIdx) => (
+          <div key={section.title} className={sIdx === SIDEBAR_SECTIONS.length - 1 ? "" : "mb-2"}>
+            <div className="text-[8.5px] font-bold text-slate-400 uppercase tracking-[0.08em] px-2 py-1">
+              {section.title}
+            </div>
+            {section.items.map((it: any) => {
+              const isActive = active === it.key;
+              const Icon = it.icon;
+              return (
+                <div key={it.key}
+                  className={`flex items-center gap-1.5 px-2 py-1 rounded text-[9.5px] ${
+                    isActive ? "bg-indigo-50 text-indigo-700 font-semibold" : "text-slate-700"
+                  }`}>
+                  <Icon size={11} strokeWidth={isActive ? 2.2 : 1.8} />
+                  {it.step ? (
+                    <span className={`inline-flex items-center justify-center w-3 h-3 rounded-full text-[7px] font-bold tabular-nums ${
+                      isActive ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-500"
+                    }`}>{it.step}</span>
+                  ) : null}
+                  <span className="truncate flex-1">{it.key}</span>
+                  {it.done !== undefined && (
+                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      it.done ? "bg-emerald-500 ring-2 ring-emerald-100" : "bg-slate-300"
+                    }`} />
+                  )}
+                  {isActive && <ChevronRight size={9} className="text-indigo-500 opacity-60 shrink-0" />}
+                </div>
+              );
+            })}
           </div>
         ))}
       </nav>
@@ -356,7 +395,7 @@ function PortalSidebar({ active }: { active: string }) {
 function ScoreScreenMock() {
   return (
     <div className="flex bg-white text-xs">
-      <PortalSidebar active="ハルシネーション" />
+      <PortalSidebar active="ハルシネーションスコア" />
       <div className="flex-1 p-4 bg-slate-50">
         <div className="text-[15px] font-bold text-slate-900">ハルシネーションスコア</div>
         <div className="mt-3 grid grid-cols-4 gap-2">
