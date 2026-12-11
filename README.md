@@ -1,6 +1,6 @@
 # llmo-analytics-site
 
-Marketing landing for **LLMO Analytics** — published to `https://llmo.yotsuyanagi.net`.
+Marketing landing for **LLMO Analytics** — published to `https://llmo.classmethod-security.jp`.
 
 LLMO Analytics は[有限会社ハビタス](https://habitus.co.jp)が提供する、AI 時代の情報ガバナンス支援。
 本サイトは「ツール (LLMO Analytics) + コンサルティング (Habitus Logic / Web Director)」の
@@ -26,4 +26,4 @@ npm run build
 
 ## Env vars
 
-- `NEXT_PUBLIC_PORTAL_URL` — production portal URL (default: `https://portal.llmo.yotsuyanagi.net`)
+- `NEXT_PUBLIC_PORTAL_URL` — production portal URL (default: `https://portal.llmo.classmethod-security.jp`)
