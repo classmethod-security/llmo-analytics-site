@@ -7,7 +7,8 @@ import {
   AlertTriangle, Search, Sparkles,
 } from "lucide-react";
 
-const PORTAL_URL = process.env.NEXT_PUBLIC_PORTAL_URL ?? "https://portal.llmo.yotsuyanagi.net";
+const PORTAL_URL = process.env.NEXT_PUBLIC_PORTAL_URL ?? "https://portal.llmo.classmethod-security.jp";
+const CONTACT_URL = "https://security.classmethod.jp/contact?topic=service";
 const HABITUS_URL = "https://habitus.co.jp";
 const HABITUS_LLMO_URL = "https://habitus.co.jp/llmoapproach";
 
@@ -134,7 +135,7 @@ function HeroDashboardMock() {
   return (
     <div className="relative">
       <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-indigo-100/40 via-transparent to-emerald-100/40 blur-2xl -z-10" />
-      <BrowserFrame host="portal.llmo.yotsuyanagi.net">
+      <BrowserFrame host="portal.llmo.classmethod-security.jp">
         <div className="flex bg-white text-xs">
           <PortalSidebar active="ハルシネーションスコア" />
           <div className="flex-1 p-4 bg-slate-50">
@@ -484,7 +485,7 @@ function ShowcaseRow({ title, sub, reverse, children }: { title: string; sub: st
         <p className="mt-3 text-[14px] text-slate-600 leading-relaxed">{sub}</p>
       </div>
       <div className="lg:col-span-3 lg:[direction:ltr]">
-        <BrowserFrame host="portal.llmo.yotsuyanagi.net">{children}</BrowserFrame>
+        <BrowserFrame host="portal.llmo.classmethod-security.jp">{children}</BrowserFrame>
       </div>
     </div>
   );
@@ -1107,12 +1108,11 @@ function Cta() {
         <h2 className="text-3xl md:text-4xl font-bold">AI 内のブランドを、計測する側に。</h2>
         <p className="mt-5 text-slate-300 leading-relaxed">
           法人プランのご相談、代理店パートナーのお問い合わせ、デモのリクエストはこちらから。
-          ハビタスの LLMO 専門チームが対応します (通常 1〜2 営業日以内にご返信)。
         </p>
         <div className="mt-10 flex flex-wrap gap-3 justify-center">
-          <a href={`mailto:llmo@yotsuyanagi.net?subject=${encodeURIComponent("LLMO Analytics ご相談")}`}
+          <a href={CONTACT_URL}
             className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white text-slate-900 text-sm font-semibold hover:bg-slate-100">
-            メールでお問い合わせ
+            お問い合わせ
           </a>
           <a href={HABITUS_LLMO_URL} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1 px-6 py-3 rounded-md border border-indigo-400 text-indigo-200 text-sm font-semibold hover:border-indigo-300 hover:bg-slate-800">
@@ -1123,9 +1123,6 @@ function Cta() {
             ログイン (既存ユーザー)
           </a>
         </div>
-        <p className="mt-6 text-xs text-slate-500">
-          llmo@yotsuyanagi.net
-        </p>
       </div>
     </section>
   );
